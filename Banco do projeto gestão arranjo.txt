@@ -1,0 +1,61 @@
+DROP DATABASE IF EXISTS projeto_gestao_arranjo;
+
+CREATE DATABASE projeto_gestao_arranjo;
+USE projeto_gestao_arranjo;
+
+-- Tabela de login
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL,
+    tipo ENUM('ADM', 'PROFESSOR') NOT NULL
+);
+
+-- Tabela de professores
+CREATE TABLE professores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    sobrenome VARCHAR(100) NOT NULL,
+    telefone VARCHAR(20) NOT NULL,
+    usuario_id INT NOT NULL,
+    CONSTRAINT fk_professor_usuario
+        FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id)
+        ON DELETE CASCADE
+);
+
+-- Tabela de alunos
+CREATE TABLE alunos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome_completo VARCHAR(150) NOT NULL,
+    cpf VARCHAR(14) NOT NULL,
+    data_nascimento DATE,
+    email VARCHAR(150),
+    telefone VARCHAR(20),
+    status VARCHAR(20) NOT NULL,
+    nivel_vocal VARCHAR(20) NOT NULL,
+    aulas_contratadas INT,
+    valor_mensalidade DECIMAL(10,2),
+    observacao TEXT,
+    professor_id INT NOT NULL,
+    CONSTRAINT fk_alunos_professores
+        FOREIGN KEY (professor_id)
+        REFERENCES professores(id)
+        ON DELETE CASCADE
+);
+
+-- Usuário ADM
+INSERT INTO usuarios (email, senha, tipo)
+VALUES (
+    'admin@gmail.com',
+    '$2y$10$JMm7rAQWLpBsjO7KOLdRpO0eOATeB2/2dN5tQScrzmF4JbaVvPZtW',
+    'ADM'
+);
+
+SELECT * FROM usuarios;
+SELECT * FROM professores;
+SELECT * FROM alunos;
+
+-- login:
+-- email: admin@gmail.com
+-- senha: 123456
